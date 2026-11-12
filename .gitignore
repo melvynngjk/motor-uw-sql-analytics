@@ -1,0 +1,8 @@
+# Data and databases: not uploaded (see README for data source)
+data/
+db/
+*.db
+*.csv
+
+# OS clutter
+.DS_Store
