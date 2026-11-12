@@ -8,7 +8,7 @@ An end-to-end SQL project on a real Spanish motor insurance portfolio (105,555 r
 
 ## Project at a glance
 
-| | |
+| Item | Detail |
 |---|---|
 | **Input** | 1 flat CSV, 105,555 rows × 30 columns, all stored as text |
 | **Output** | 4 normalized tables with primary/foreign keys and integrity rules, a reusable analysis view, and loss ratio analysis by risk cohort |
@@ -146,7 +146,7 @@ erDiagram
 ## Pipeline & repository structure
 
 ```
-motor-uw-analytics/
+motor-uw-sql-analytics/
 ├── README.md
 ├── sql/
 │   ├── 01_staging.sql            Raw staging table (all TEXT) + first checks
@@ -199,4 +199,4 @@ Data: Lledó, J. & Pavía, J.M. (2024). *Dataset of an actual motor vehicle insu
 
 ## Author
 
-[Your Name] · Entry-level actuarial candidate (SOA exam track), Singapore · [LinkedIn] · [Email]
+Melvyn Ng Jun Kang · Entry-level actuarial candidate (CAS exam track), Singapore · [LinkedIn] · [melvyn.ng.jun.kang@gmail.com]
