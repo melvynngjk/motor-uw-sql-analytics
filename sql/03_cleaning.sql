@@ -169,6 +169,8 @@ SELECT
 FROM stg_motor_raw;
 
 -- 8.6a: Reconciliation of stg_motor_clean against Step 7 findings
+-- Result: 105,555 rows | 53,502 contracts | Date_lapse NULL 70,408 | Type_fuel NULL 1,764
+--         | Length NULL 10,329 | bad channel 0. All match Step 6-7 findings.
 SELECT
     COUNT(*)                                  AS n_rows,
     COUNT(DISTINCT ID)                        AS n_contracts,

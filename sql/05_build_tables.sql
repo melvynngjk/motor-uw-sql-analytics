@@ -1,5 +1,5 @@
 -- =========================================================
--- 05_build_tables.sql: Build and load normalized tables (Phase 4)
+-- 05_build_tables.sql: Build and load normalised tables (Phase 4)
 -- Source: stg_motor_clean | Design: 04_schema_design.sql
 -- Build order: parents before children
 --   policyholders -> policies -> policy_years -> claims

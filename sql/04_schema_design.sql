@@ -1,5 +1,5 @@
 -- =========================================================
--- 04_schema_design.sql: Normalized schema design (Phase 4)
+-- 04_schema_design.sql: Normalised schema design (Phase 4)
 -- Evidence: 9.2b (which columns vary within a contract), 9.4 (policyholder key)
 -- =========================================================
 -- policyholders  (1 row per derived person, ~47,870)
@@ -46,6 +46,7 @@ FROM (
 -- Result: only 5 columns vary within a contract:
 --   Premium 31,615 | Lapse 12,192 | N_claims_year 11,678 | Cost_claims_year 11,662
 --   | Policies_in_force 8,035. All other 22 columns: 0 (fixed per contract).
+-- Notes: Seniority, N_claims_history, R_Claims_history are extraction snapshots
 --   (leakage risk if used to predict yearly claims). Date_lapse = contract end date
 --   copied to all years (explains ID 9).
 SELECT
@@ -150,7 +151,6 @@ FROM (
 -- Limitation: no customer ID exists. Random collisions of both dates are rare, but some
 --   combinations may represent multiple people or placeholder values. Customer count
 --   (47,870) is approximate. Age-based analysis unaffected.
--- >>> README: include this limitation in "Assumptions & Limitations".
 SELECT
     ID, Date_birth, Date_driving_licence, Seniority, Max_policies,
     Date_start_contract, MAX(Date_last_renewal) AS last_seen, Date_lapse, Area

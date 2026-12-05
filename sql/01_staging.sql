@@ -11,6 +11,7 @@
 --   File > Import > Table from CSV file
 --   Separator ';' | Column names in first line: ticked | Trim fields: OFF
 --   Import into existing table stg_motor_raw, then Write Changes.
+--   Check Table name = stg_motor_raw (DB Browser defaults to the CSV file name).
 -- CHECKS
 --   6.1 Total rows: 105,555
 --   6.2 Distinct contracts (ID): 53,502 (~1.97 rows per contract)
@@ -18,7 +19,6 @@
 -- KEY FACT
 --   One row = one contract-year. ID identifies a contract, not a person.
 -- =========================================================
---   Check Table name = stg_motor_raw (DB Browser defaults to the CSV file name).
 
 -- Phase 2: Staging table (all TEXT, see header).
 
@@ -60,6 +60,18 @@ CREATE TABLE stg_motor_raw (
 	Weight                TEXT
 	);
 	
--- Check 1: total rows. Result: 105,555
--- Check 2: distinct contracts. Result: 53,502
--- Check 3: duplicates on ID + Date_last_renewal. Result: none
+-- Run the checks below after importing the CSV.
+
+-- 6.1: Total rows. Result: 105,555
+SELECT COUNT(*) AS n_rows
+FROM stg_motor_raw;
+
+-- 6.2: Distinct contracts. Result: 53,502 (~1.97 rows per contract)
+SELECT COUNT(DISTINCT ID) AS n_contracts
+FROM stg_motor_raw;
+
+-- 6.3: Duplicates on ID + Date_last_renewal (GROUP BY + HAVING). Result: none (0 rows)
+SELECT ID, Date_last_renewal, COUNT(*) AS n_rows
+FROM stg_motor_raw
+GROUP BY ID, Date_last_renewal
+HAVING COUNT(*) > 1;

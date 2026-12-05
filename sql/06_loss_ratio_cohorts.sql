@@ -110,7 +110,9 @@ LEFT JOIN claims   AS c
     ON  c.policy_id         = py.policy_id
     AND c.date_last_renewal = py.date_last_renewal;
 	
-SELECT COUNT(*), SUM(premium_net), SUM(claims_cost)
+-- 11.3 test: the view reproduces the source totals.
+-- Result: 105,555 | 33,344,038.88 | 16,208,741.37 (exact match).
+SELECT COUNT(*) AS n_rows, ROUND(SUM(premium_net), 2) AS premium, ROUND(SUM(claims_cost), 2) AS claims_cost
 FROM v_policy_year_detail;
 
 -- 11.4: Loss ratio by driver age band (CASE WHEN banding on driver_age from the view)

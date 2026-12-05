@@ -1,6 +1,6 @@
 # Motor Insurance Underwriting Pipeline & Loss Ratio Analytics (SQLite)
 
-An end-to-end SQL project on a real Spanish motor insurance portfolio (105,555 rows, 30 columns): from a raw flat CSV, through data profiling and cleaning, to a normalized relational database and actuarial loss ratio analysis.
+An end-to-end SQL project on a real Spanish motor insurance portfolio (105,555 rows, 30 columns): from a raw flat CSV, through data profiling and cleaning, to a normalised relational database and actuarial loss ratio analysis.
 
 **Built with:** SQLite 3.46 · DB Browser for SQLite · pure SQL (no Python/Excel in the pipeline)
 
@@ -11,7 +11,7 @@ An end-to-end SQL project on a real Spanish motor insurance portfolio (105,555 r
 | Item | Detail |
 |---|---|
 | **Input** | 1 flat CSV, 105,555 rows × 30 columns, all stored as text |
-| **Output** | 4 normalized tables with primary/foreign keys and integrity rules, a reusable analysis view, and loss ratio analysis by risk cohort |
+| **Output** | 4 normalised tables with primary/foreign keys and integrity rules, a reusable analysis view, and loss ratio analysis by risk cohort |
 | **Reconciliation** | Every row and every euro reconciled at each stage (premium €33,344,038.88; claims €16,208,741.37) |
 | **Reproducibility** | Full rebuild from the raw CSV tested on a fresh database; all counts and totals reproduced exactly |
 
@@ -152,7 +152,7 @@ motor-uw-sql-analytics/
 │   ├── 01_staging.sql            Raw staging table (all TEXT) + first checks
 │   ├── 02_profiling.sql          Data quality profile: missing values, Excel damage, formats
 │   ├── 03_cleaning.sql           Typed clean table + plausibility checks
-│   ├── 04_schema_design.sql      Evidence for the normalized design
+│   ├── 04_schema_design.sql      Evidence for the normalised design
 │   ├── 05_build_tables.sql       Build & load 4 tables with keys and constraints
 │   ├── 06_loss_ratio_cohorts.sql Analysis view + loss ratios by cohort
 │   └── 07_window_functions.sql   Trends, data quality investigation, rankings, renewals
