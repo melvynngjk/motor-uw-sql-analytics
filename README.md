@@ -199,4 +199,6 @@ Data: Lledó, J. & Pavía, J.M. (2024). *Dataset of an actual motor vehicle insu
 
 ## Author
 
-Melvyn Ng Jun Kang · Entry-level actuarial candidate (CAS exam track), Singapore · [LinkedIn] · [melvyn.ng.jun.kang@gmail.com]
+Melvyn Ng Jun Kang
+
+Aspiring actuarial analyst in Singapore, passed SOA Exams P and FM.
